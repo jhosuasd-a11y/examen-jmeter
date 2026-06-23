@@ -1,14 +1,18 @@
 const express = require('express');
 const app = express();
-// Usa el puerto que asigne el hosting, o el 3000 si estás en local
 const port = process.env.PORT || 3000;
 
-// Ruta principal
 app.get('/', (req, res) => {
+    // El "Cuello de botella" - Operación súper pesada de CPU
+    let calculoPesado = 0;
+    for (let i = 0; i < 500000000; i++) {
+        calculoPesado += i;
+    }
+    
     res.send(`
         <div style="font-family: sans-serif; text-align: center; margin-top: 50px;">
             <h1 style="color: red;">Página de prueba para caer</h1>
-            <p>Servidor listo. Inicia el ataque en JMeter.</p>
+            <p>Operación procesada. Resultado: ${calculoPesado}</p>
         </div>
     `);
 });
